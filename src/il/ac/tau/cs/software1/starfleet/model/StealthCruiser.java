@@ -12,6 +12,7 @@ import java.util.Set;
  */
 public class StealthCruiser extends Fighter {
 	private static int count = 0;
+	private static final int CLOAKING_DEVICE_COST = 50;
 	public StealthCruiser(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons) {
 		super(name, commissionYear, maximalSpeed, crewMembers, weapons);
 		count++;
@@ -23,7 +24,7 @@ public class StealthCruiser extends Fighter {
 	
 
 	public int getAnnualMaintenanceCost() {
-		return super.getAnnualMaintenanceCost() + 50*count;
+		return super.getAnnualMaintenanceCost() + CLOAKING_DEVICE_COST*count;
 	}
 
 }
