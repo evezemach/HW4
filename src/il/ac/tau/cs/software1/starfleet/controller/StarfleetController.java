@@ -42,10 +42,12 @@ public class StarfleetController {
 	public void commission(ShipForm form) {
 		if (form.name.isEmpty()){
 			view.showError("A ship must have a name");
+			return;
+		}
 			Spaceship ship = ShipFactory.create(form);
 			if (!fleet.add(ship)){
-				view.showError("The fleet already has a ship named + form.name);")
-			}
+				view.showError("The fleet already has a ship named" + form.name);
+			
 		}
 	}
 
